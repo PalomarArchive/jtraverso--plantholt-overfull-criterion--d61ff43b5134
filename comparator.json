@@ -1,0 +1,16 @@
+{
+  "challenge_module": "PlantholtChallenge",
+  "solution_module": "PlantholtSolution",
+  "theorem_names": [
+    "Plantholt.theorem_1_2",
+    "OneFactor.lineGraph_colorable_of_isRegular",
+    "OneFactor.overfull_criterion"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

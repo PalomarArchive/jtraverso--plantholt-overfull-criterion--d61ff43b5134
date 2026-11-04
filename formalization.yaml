@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Plantholt's overfull criterion for graphs of high minimum degree, with a 1-factorization theorem for dense regular graphs"
+  description: >-
+    A Lean 4 / Mathlib formalization of Theorem 1.2 of M. Plantholt, Overfull conjecture for graphs
+    with high minimum degree (J. Graph Theory 47, 2004), and of a 1-factorization theorem for dense
+    regular graphs in the style of Chetwynd and Hilton (1989). theorem_1_2: if c ≥ 3/4 is such that
+    every regular graph of even order n and degree at least c n is 1-factorizable, and G has even
+    order n with (3δ − Δ)/2 ≥ c n, then G is Class 1 (χ′ = Δ) if and only if G has no Δ-overfull
+    subgraph. lineGraph_colorable_of_isRegular: a d-regular graph of even order 2n with
+    11 n ≤ 6 d is d-edge-colourable, i.e. 1-factorizable; this is a weaker form of Chetwynd–Hilton
+    1989, Theorem 2 (d ≥ ½(√7 − 1)|V|), proved with the same architecture. overfull_criterion:
+    Plantholt's theorem with c = 11/12, i.e. if G has even order n and 11 n ≤ 6 (3δ − Δ), then G
+    is Class 1 if and only if it has no Δ-overfull subgraph. Three statements. A Δ-overfull
+    subgraph has an odd number ≥ 3 of vertices and more than Δ ⌊|V(H)|/2⌋ edges; edge colourings
+    are colourings of the line graph.
+  authors:
+    - "Juan Pablo Traverso Gianini"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Juan Pablo Traverso Gianini"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C70"]
+
+sources:
+  - title: "Overfull conjecture for graphs with high minimum degree"
+    authors:
+      - "Michael J. Plantholt"
+    id: "doi:10.1002/jgt.20013"
+    type: "paper"
+    location: "Journal of Graph Theory 47 (2004), 73–80: Theorem 1.2, Lemma 2.1."
+    relationship: "formalizes"
+    note: >-
+      Theorem 1.2 is formalized as stated, with the constant c as a hypothesis. The proof follows
+      the paper (preconditioning, Lemma 2.1, Cases 1 and 2 with Subcases 1–3) with two changes:
+      the use of Seymour's theorem in Case 1 (at most two vertices of minimum degree) is replaced
+      by counting deficiencies, and the exclusion of orders n ≤ 10 by the known classification is
+      not needed (the degree conditions give every matching used, and force n ≥ 12 in
+      Subcase 3). The induction runs on degree bounds D − δ' rather than on Δ − δ. Corollaries
+      1.1 and 1.2 of the article (with c from Chetwynd–Hilton 1989) are not formalized. The
+      formalization is by a different author; the article's author was not involved.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "1-factorizing regular graphs of high degree—an improved bound"
+    authors:
+      - "A. G. Chetwynd"
+      - "A. J. W. Hilton"
+    id: "doi:10.1016/0012-365X(89)90082-4"
+    type: "paper"
+    location: "Discrete Mathematics 75 (1989), 103–112: §§2–4 (Lemma 1, Lemma 2, Theorems 4–5, proof of Theorem 1)."
+    relationship: "adapts"
+    note: >-
+      lineGraph_colorable_of_isRegular is a weaker form of Theorem 2 of the article (constant 11/12
+      instead of ½(√7 − 1) ≈ 0.823), proved with the architecture of §4: delete a vertex w, peel
+      off edge-disjoint near 1-factors through prescribed matchings (Dirac's theorem, here via
+      Tutte's theorem), colour the rest by Fournier's theorem, re-insert v* (Lemma 1) and w. The
+      staircase matchings of the article are replaced by round-robin classes on labelled vertices
+      in ℤ_N. Theorem 2 with its constant is not formalized: for the step "we may moreover suppose that
+      x_j comes before w_j" in the proof of Theorem 1 we could not reconstruct a justification, so
+      that step is avoided. Fournier's theorem and Lemma 1 are proved from Vizing's adjacency lemma.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "PALOMAR-2026-11-04-000009 v2 (jtraverso/overfull-critical-graphs @ b85da9a)"
+    relationship: "builds-on"
+    note: >-
+      Pinned dependency: Vizing's adjacency lemma (Overfull.VAL) and the parity count
+      (Overfull.Counting). It depends in turn on PALOMAR-2026-10-15-000004 (jtraverso/vizing @
+      33b2de8) for partial edge colourings and Vizing's theorem. The compared statements use only
+      Mathlib.
+
+status:
+  scope: >-
+    Three statements: Plantholt 2004 Theorem 1.2 (with c as a hypothesis), a 1-factorization
+    theorem for regular graphs of degree at least 11/12 of the even order, and Plantholt's criterion
+    with c = 11/12. Not formalized: Chetwynd–Hilton 1989 Theorems 1–3 with their constants,
+    Plantholt's Corollaries 1.1–1.2.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code (Anthropic)"
+      tool_setup: >-
+        Wrote the Lean development (Plantholt/, OneFactor/, Balanced/), the Challenge/Solution pair
+        and the packaging under the author's direction. Checked with a local build, a comparison of
+        the elaborated Challenge and Solution statements and definitions (pp.all), and #print
+        axioms (Lean v4.35.0-rc3, Mathlib c55e6e786f49471c72fbddbec5415808896aec1e).
+      cost:
+        wall_time: "about a day"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: "Natural-language instructions in Spanish, directed by the author."
+  spend_usd: "not tracked"
+  notes: >-
+    The Lean development is AI-written under the author's direction and mechanically verified: no
+    sorry, axioms limited to propext, Classical.choice and Quot.sound, identical elaborated
+    statements and definitions in the Challenge and the Solution.
+
+fidelity:
+  divergences: >-
+    Class 1 is stated as G.lineGraph.Colorable G.maxDegree; 1-factorizable regular graphs as
+    d-edge-colourable d-regular graphs. The hypothesis on c quantifies over all finite types in the
+    universe of the vertex type. In overfull_criterion the condition 3δ − Δ ≥ 11n/6 is written in
+    natural numbers as 11 n ≤ 6 (3δ − Δ) (truncated subtraction; for n > 0 it forces 3δ > Δ).
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (AI agent in Claude Code, acting for the author)"
+  notes: >-
+    Agent review by Claude Opus 5.5, distinct from the mechanical verification: the agent checked
+    the statements and the definitions against the sources. No independent human review of the
+    formalization has been performed.
+
+alignment:
+  statements:
+    - {source: "Plantholt 2004, Theorem 1.2", lean: "Plantholt.theorem_1_2", module: "PlantholtChallenge", status: "proved"}
+    - {source: "Chetwynd–Hilton 1989, Theorem 2 (weaker constant 11/12)", lean: "OneFactor.lineGraph_colorable_of_isRegular", module: "PlantholtChallenge", status: "proved"}
+    - {source: "Plantholt 2004, Theorem 1.2 with c = 11/12", lean: "OneFactor.overfull_criterion", module: "PlantholtChallenge", status: "proved"}
+
+acknowledgements: >-
+  Mathlib and the Lean community.
