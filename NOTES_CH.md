@@ -52,3 +52,22 @@ Formalized (commit 3b8cc31, axioms standard, no sorry):
 Modules: `Pivot` (VAL pivot lemma, Fournier, Lemma 1), `Extend` (re-inserting `w`), `Factors`
 (near 1-factors through prescribed matchings, Tutte), `Labels`, `Classes` (round robin in `ℤ_N`),
 `Sup`, `Main`, `Plantholt`.
+
+## The 6/7 theorem (Chetwynd–Hilton 1985) via Theorem 1 of 1989
+
+Theorem 1 of 1989 needs `3d − 5n + p + 1 ≥ 0` (order `2n`, `p ≥ 0`); for `7d ≥ 12n` this holds with
+`p = 0`, so neither Lemma 3 nor the choice of `w, v*` is needed.
+* Staircase: edge `l_a l_b` ↦ index `a + b − t`, edge `l_j r_k` (`k < j`) ↦ `j − k`; each index class
+  is a matching, indices lie in `1..q`, the class `i` covers at most `2 (q + 2 − i)` vertices
+  (`Stair`). In the class of `v* y`, a right vertex `x` is uncovered if `y` is on the left, or if
+  `y` is on the right with a smaller index.
+* Orientation of the maximal matching `M₀` by the priority `X < P < Y` and indices with unmatched
+  `Y` first and unmatched `X` last (`Label67`): then all `y` on the left or unmatched pair well with
+  all `x` on the right, and at most half of `Y` (the right ends of `YY` edges) and half of `X` (the
+  left ends of `XX` edges) are outside these sets. A bijection `Y → X` therefore has at most `|Y|/2`
+  bad pairs (`Pair67`).
+* Each bad pair `(y, x)` gets its own near 1-factor through `v* y` missing `x`. Step `k` of the
+  Dirac/Tutte argument needs `k + |M_k| ≤ d − n − 1`: the staircase needs `3d ≥ 5n + 1`, the extra
+  steps `7d ≥ 12n − 1`.
+* The edges left inside `H` are right–right, `l r` with `idx l < idx r`, or edges of `M₀`; adding them
+  in this order (matching edges last, by index) keeps a pivot without full neighbours (`Core67`).

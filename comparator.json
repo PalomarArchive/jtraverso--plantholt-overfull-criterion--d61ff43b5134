@@ -4,7 +4,9 @@
   "theorem_names": [
     "Plantholt.theorem_1_2",
     "OneFactor.lineGraph_colorable_of_isRegular",
-    "OneFactor.overfull_criterion"
+    "OneFactor.overfull_criterion",
+    "OneFactor.lineGraph_colorable_of_isRegular67",
+    "OneFactor.overfull_criterion67"
   ],
   "definition_names": [],
   "permitted_axioms": [

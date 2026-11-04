@@ -22,6 +22,12 @@ public import Mathlib
   architecture of proof.
 * `OneFactor.overfull_criterion`: Plantholt's theorem with `c = 11/12`: if `G` has even order `n`
   and `11 n ≤ 6 (3δ − Δ)`, then `G` is Class 1 if and only if it has no `Δ`-overfull subgraph.
+* `OneFactor.lineGraph_colorable_of_isRegular67`: **A. G. Chetwynd and A. J. W. Hilton, *Regular
+  graphs of high degree are 1-factorizable*, Proc. London Math. Soc. (3) 50 (1985) 193–206.** A
+  `d`-regular graph of even order `2n` with `12 n ≤ 7 d` (degree at least `6/7` of the order) is
+  1-factorizable.
+* `OneFactor.overfull_criterion67`: Plantholt's theorem with `c = 6/7`: if `G` has even order `n`
+  and `12 n ≤ 7 (3δ − Δ)`, then `G` is Class 1 if and only if it has no `Δ`-overfull subgraph.
 
 A `Δ`-overfull subgraph is a subgraph `H` with an odd number `≥ 3` of vertices and
 `|E(H)| > Δ ⌊|V(H)|/2⌋`; an edge colouring of `G` with `k` colours is a colouring of its line graph.
@@ -72,6 +78,19 @@ theorem lineGraph_colorable_of_isRegular {V : Type*} [Fintype V] [DecidableEq V]
 theorem overfull_criterion {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
     [DecidableRel G.Adj] (hev : Even (Fintype.card V))
     (hdeg : 11 * Fintype.card V ≤ 6 * (3 * G.minDegree - G.maxDegree)) :
+    G.lineGraph.Colorable G.maxDegree ↔ ¬ Plantholt.HasOverfullSubgraph G := by
+  sorry
+
+/-- **Regular graphs of degree at least `6/7` of the (even) order are 1-factorizable.** -/
+theorem lineGraph_colorable_of_isRegular67 {V : Type*} [Fintype V] [DecidableEq V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] {d n : ℕ} (hcard : Fintype.card V = 2 * n)
+    (hreg : G.IsRegularOfDegree d) (hd : 12 * n ≤ 7 * d) : G.lineGraph.Colorable d := by
+  sorry
+
+/-- **Plantholt's criterion with `c* = 6/7`.** -/
+theorem overfull_criterion67 {V : Type u} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (hev : Even (Fintype.card V))
+    (hdeg : 12 * Fintype.card V ≤ 7 * (3 * G.minDegree - G.maxDegree)) :
     G.lineGraph.Colorable G.maxDegree ↔ ¬ Plantholt.HasOverfullSubgraph G := by
   sorry
 

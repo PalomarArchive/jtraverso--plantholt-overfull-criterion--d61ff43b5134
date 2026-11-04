@@ -13,6 +13,8 @@ theorem for dense regular graphs in the style of A. G. Chetwynd and A. J. W. Hil
 | `Plantholt.theorem_1_2` | **Plantholt, Theorem 1.2.** If `c ≥ 3/4` and every regular graph of even order `n` and degree `≥ c n` is 1-factorizable, then a graph `G` of even order `n` with `(3δ − Δ)/2 ≥ c n` is Class 1 iff it has no `Δ`-overfull subgraph. |
 | `OneFactor.lineGraph_colorable_of_isRegular` | A `d`-regular graph of even order `2n` with `11 n ≤ 6 d` is 1-factorizable (a weaker form of Chetwynd–Hilton 1989, Theorem 2). |
 | `OneFactor.overfull_criterion` | Plantholt's theorem with `c = 11/12`: even order and `11 n ≤ 6 (3δ − Δ)` ⇒ (Class 1 ⇔ no `Δ`-overfull subgraph). |
+| `OneFactor.lineGraph_colorable_of_isRegular67` | **Chetwynd–Hilton 1985.** A `d`-regular graph of even order `2n` with `12 n ≤ 7 d` (degree at least `6/7` of the order) is 1-factorizable. |
+| `OneFactor.overfull_criterion67` | Plantholt's theorem with `c = 6/7`: even order and `12 n ≤ 7 (3δ − Δ)` ⇒ (Class 1 ⇔ no `Δ`-overfull subgraph). |
 
 ## The proofs
 
@@ -20,6 +22,12 @@ theorem for dense regular graphs in the style of A. G. Chetwynd and A. J. W. Hil
   Dirac-type perfect matching via Tutte in `Dirac`), deficiency counts (`Core`), the cases of the
   induction (`Cases`, `Cases2`, `Cases3`), preconditioning and Theorem 1.2 (`Main`). Seymour's
   theorem is replaced by counting deficiencies; no small-order classification is used.
+- [`OneFactor/`](OneFactor), the 6/7 theorem (`Main67`): Chetwynd–Hilton's 1989 proof of their
+  Theorem 1 with `p ≥ 0` — staircase matchings on a labelling of `X ∪ W` (`Stair`, `Label67`,
+  `Label67b`), near 1-factors with a bound for each step (`Factors2`), and the core of their
+  Theorem 5 coloured by adding its edges by rank with pivots (`CoreRank`, `Core67`). The pairs whose
+  `x` is not left uncovered (at most half, `Pair67`) get an extra near 1-factor each, in place of
+  the ordering step of the article that we could not verify (see `NOTES_CH.md`).
 - [`OneFactor/`](OneFactor): pivots, Fournier's theorem and Chetwynd–Hilton's Lemma 1 from
   Vizing's adjacency lemma (`Pivot`); re-inserting a vertex of a regular graph (`Extend`); near
   1-factors through prescribed matchings (`Factors`); round-robin classes on labelled vertices in
